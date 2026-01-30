@@ -74,13 +74,13 @@ export function ThreadCard({ thread }: ThreadCardProps) {
             <button 
               onClick={toggleLike}
               className={cn(
-                "flex items-center gap-1 text-sm transition-colors group px-2 py-1.5 rounded-full hover:bg-muted/50 focus:outline-none",
+                "flex items-center gap-x-1 text-sm transition-colors group px-2 py-1.5 rounded-full hover:bg-muted/50 focus:outline-none",
                 isLiked ? "text-accent" : "text-muted-foreground hover:text-accent"
               )}
             >
               <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
               {likesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none translate-y-[0.5px]">
+                <span className="tabular-nums font-medium leading-none">
                   {likesCount}
                 </span>
               )}
@@ -88,11 +88,11 @@ export function ThreadCard({ thread }: ThreadCardProps) {
 
             <Link 
               href={`/thread/${thread.id}`}
-              className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors px-2 py-1.5 rounded-full hover:bg-muted/50"
+              className="flex items-center gap-x-1 text-sm text-muted-foreground hover:text-primary transition-colors px-2 py-1.5 rounded-full hover:bg-muted/50"
             >
               <MessageCircle className="w-5 h-5" />
               {thread.repliesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none translate-y-[0.5px]">
+                <span className="tabular-nums font-medium leading-none">
                   {thread.repliesCount}
                 </span>
               )}
