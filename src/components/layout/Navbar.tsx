@@ -27,21 +27,21 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Header */}
+      {/* Top Header - Responsive positioning for the Brand */}
       <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-10 flex items-center px-6 transition-all duration-300">
-        <div className="w-full flex justify-start md:justify-center">
+        <div className="w-full flex justify-start md:justify-center items-center">
           <Link 
             href="/" 
             id="nexus" 
             className="flex items-center gap-2 group transition-all duration-300"
             title="Mindes Home"
           >
-            {/* Full text on mobile */}
+            {/* Full text on mobile: Aligned left via justify-start */}
             <span className="font-headline font-bold text-xl block md:hidden">
               Mindes
             </span>
-            {/* Just M on desktop, styled to be prominent but fit within h-10 */}
-            <span className="font-headline font-bold text-xl md:text-2xl hidden md:block leading-none">
+            {/* Just M on desktop: Centered via justify-center, scaled slightly smaller */}
+            <span className="font-headline font-bold text-lg md:text-xl hidden md:block leading-none">
               M
             </span>
           </Link>
@@ -90,7 +90,7 @@ export function Navbar() {
               variant="ghost" 
               size="icon" 
               title="More"
-              className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none"
+              className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
               aria-label="More options"
             >
               <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
@@ -103,7 +103,7 @@ export function Navbar() {
             side={isMobile ? "top" : "left"} 
             align={isMobile ? "center" : "end"} 
             sideOffset={isMobile ? 20 : 16}
-            className="w-56 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl"
+            className="w-56 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
             role="menu"
           >
             <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Articles">
