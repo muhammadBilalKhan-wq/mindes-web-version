@@ -3,12 +3,20 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Bell, User, MoreHorizontal } from 'lucide-react';
+import { Home, Search, Bell, User, MoreHorizontal, Newspaper, BookOpen, MessageSquareQuote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export function Navbar() {
   const pathname = usePathname();
+  const isMobile = useIsMobile();
 
   const navItems = [
     { href: '/', icon: Home, label: 'Feed' },
@@ -76,17 +84,42 @@ export function Navbar() {
         {/* Responsive Separator */}
         <div className="w-px h-8 bg-border mx-1 md:w-10 md:h-px md:my-1" />
         
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          title="More"
-          className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group"
-        >
-          <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
-          <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
-            More
-          </span>
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              title="More"
+              className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none"
+              aria-label="More options"
+            >
+              <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
+              <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
+                More
+              </span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent 
+            side={isMobile ? "top" : "left"} 
+            align={isMobile ? "center" : "end"} 
+            sideOffset={isMobile ? 20 : 16}
+            className="w-56 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl"
+            role="menu"
+          >
+            <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Articles">
+              <Newspaper className="w-5 h-5 opacity-70 group-focus:opacity-100" />
+              <span className="font-medium">Articles</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Research Papers">
+              <BookOpen className="w-5 h-5 opacity-70 group-focus:opacity-100" />
+              <span className="font-medium">Research Papers</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Debate Room">
+              <MessageSquareQuote className="w-5 h-5 opacity-70 group-focus:opacity-100" />
+              <span className="font-medium">Debate Room</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </nav>
     </>
   );
