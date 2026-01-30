@@ -30,18 +30,18 @@ export function Navbar() {
       {/* Top Header - Responsive positioning for the Brand */}
       <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-10 flex items-center px-6 transition-all duration-300">
         <div className="w-full flex justify-start md:justify-center items-center">
-          <Link 
-            href="/" 
-            id="nexus" 
+          <Link
+            href="/"
+            id="nexus" // Requirement 1: Keep id="nexus"
             className="flex items-center gap-2 group transition-all duration-300"
             title="Mindes Home"
           >
-            {/* Mobile: Full text, left aligned via justify-start */}
+            {/* Mobile: Full text, normal size */}
             <span className="font-headline font-bold text-xl block md:hidden">
               Mindes
             </span>
-            {/* Desktop/Tablet: Just M, centered via justify-center, slightly smaller (text-lg) */}
-            <span className="font-headline font-bold text-lg hidden md:block leading-none">
+            {/* Desktop/Tablet: Just M, slightly smaller */}
+            <span className="font-headline font-bold text-base hidden md:block leading-none">
               M
             </span>
           </Link>
@@ -60,14 +60,14 @@ export function Navbar() {
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
-              <Link 
-                key={item.href} 
-                href={item.href} 
-                title={item.label}
+              <Link
+                key={item.href}
+                href={item.href}
+                title={item.label} // Accessibility requirement
                 className={cn(
                   "p-3 md:p-2.5 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
-                  isActive 
-                    ? "bg-primary text-primary-foreground shadow-lg scale-105" 
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-lg scale-105"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 )}
               >
@@ -79,31 +79,32 @@ export function Navbar() {
             );
           })}
         </div>
-        
+
         <div className="w-px h-8 bg-border mx-1 md:w-10 md:h-px md:my-1" />
-        
+
+        {/* Requirement 2: More/Options icon */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              title="More"
+            <Button
+              variant="ghost"
+              size="icon"
+              title="More" // Accessibility requirement
               className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
               aria-label="More options"
             >
-              {/* More icon - slightly larger as requested */}
               <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
               <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                 More
               </span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent 
-            side={isMobile ? "top" : "left"} 
-            align={isMobile ? "center" : "end"} 
+          {/* Requirement 3: Popup menu */}
+          <DropdownMenuContent
+            side={isMobile ? "top" : "left"}
+            align={isMobile ? "center" : "end"}
             sideOffset={isMobile ? 20 : 16}
-            className="w-56 lg:w-64 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
-            role="menu"
+            className="w-56 md:w-80 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 duration-200"
+            role="menu" // Accessibility requirement
           >
             <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Articles">
               <Newspaper className="w-5 h-5 opacity-70 group-focus:opacity-100" />

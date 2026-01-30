@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, MessageCircle, Repeat, Send, MoreHorizontal } from 'lucide-react';
+import { ThumbsUp, MessageCircle, MoreHorizontal } from 'lucide-react';
 import { Thread } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -68,7 +68,7 @@ export function ThreadCard({ thread }: ThreadCardProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-4 pt-2">
+          <div className="flex items-center gap-6 pt-2">
             <button 
               onClick={toggleLike}
               className={cn(
@@ -76,7 +76,7 @@ export function ThreadCard({ thread }: ThreadCardProps) {
                 isLiked ? "text-accent" : "text-muted-foreground hover:text-accent"
               )}
             >
-              <Heart className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
+              <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
               {likesCount > 0 && <span>{likesCount}</span>}
             </button>
 
@@ -87,14 +87,6 @@ export function ThreadCard({ thread }: ThreadCardProps) {
               <MessageCircle className="w-5 h-5" />
               {thread.repliesCount > 0 && <span>{thread.repliesCount}</span>}
             </Link>
-
-            <button className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-green-600 transition-colors">
-              <Repeat className="w-5 h-5" />
-            </button>
-
-            <button className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors">
-              <Send className="w-5 h-5" />
-            </button>
           </div>
         </div>
       </div>
