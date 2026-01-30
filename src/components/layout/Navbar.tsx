@@ -28,7 +28,14 @@ export function Navbar() {
             className="flex items-center gap-2 group transition-all duration-300"
             title="Mindes Home"
           >
-            <span className="font-headline font-bold text-xl md:text-sm">Mindes</span>
+            {/* Full text on mobile */}
+            <span className="font-headline font-bold text-xl block md:hidden">
+              Mindes
+            </span>
+            {/* Just M on desktop, styled to be prominent but fit within h-10 */}
+            <span className="font-headline font-bold text-xl md:text-2xl hidden md:block leading-none">
+              M
+            </span>
           </Link>
         </div>
       </header>
