@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react';
+import { ThumbsUp, MessageCircle, MoreHorizontal } from 'lucide-react';
 import { Thread } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -74,13 +74,13 @@ export function ThreadCard({ thread }: ThreadCardProps) {
             <button 
               onClick={toggleLike}
               className={cn(
-                "flex items-center gap-x-1.5 text-sm transition-colors group px-2 py-1.5 rounded-full hover:bg-muted/50 focus:outline-none",
-                isLiked ? "text-accent" : "text-muted-foreground hover:text-accent"
+                "flex items-center gap-x-1.5 transition-colors group px-2 py-1.5 rounded-full hover:bg-muted/50 focus:outline-none",
+                isLiked ? "text-primary" : "text-muted-foreground hover:text-primary"
               )}
             >
-              <Heart className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
+              <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
               {likesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none">
+                <span className="text-sm font-medium tabular-nums leading-none flex items-center h-5">
                   {likesCount}
                 </span>
               )}
@@ -88,11 +88,11 @@ export function ThreadCard({ thread }: ThreadCardProps) {
 
             <Link 
               href={`/thread/${thread.id}`}
-              className="flex items-center gap-x-1.5 text-sm text-muted-foreground hover:text-primary transition-colors px-2 py-1.5 rounded-full hover:bg-muted/50"
+              className="flex items-center gap-x-1.5 transition-colors group px-2 py-1.5 rounded-full hover:bg-muted/50 text-muted-foreground hover:text-primary"
             >
               <MessageCircle className="w-5 h-5" />
               {thread.repliesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none">
+                <span className="text-sm font-medium tabular-nums leading-none flex items-center h-5">
                   {thread.repliesCount}
                 </span>
               )}
