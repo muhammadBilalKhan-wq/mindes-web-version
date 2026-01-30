@@ -77,7 +77,11 @@ export function ThreadCard({ thread }: ThreadCardProps) {
               )}
             >
               <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
-              {likesCount > 0 && <span className="tabular-nums font-medium leading-none">{likesCount}</span>}
+              {likesCount > 0 && (
+                <span className="tabular-nums font-medium leading-none translate-y-[1px]">
+                  {likesCount}
+                </span>
+              )}
             </button>
 
             <Link 
@@ -85,7 +89,11 @@ export function ThreadCard({ thread }: ThreadCardProps) {
               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors px-2 py-1.5 rounded-full hover:bg-muted/50"
             >
               <MessageCircle className="w-5 h-5" />
-              {thread.repliesCount > 0 && <span className="tabular-nums font-medium leading-none">{thread.repliesCount}</span>}
+              {thread.repliesCount > 0 && (
+                <span className="tabular-nums font-medium leading-none translate-y-[1px]">
+                  {thread.repliesCount}
+                </span>
+              )}
             </Link>
           </div>
         </div>
