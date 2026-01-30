@@ -19,18 +19,18 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Header - Left-aligned on mobile, centered and compact on larger screens */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-12 flex items-center px-6 md:justify-center transition-all duration-300">
+      {/* Top Header - Compact and responsive */}
+      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-10 flex items-center px-6 md:justify-center transition-all duration-300">
         <Link 
           href="/" 
           id="nexus" 
           className="flex items-center gap-2 group transition-all duration-300"
           title="Nexus Home"
         >
-          <div className="w-8 h-8 md:w-6 md:h-6 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
-            <Hash className="text-primary-foreground w-5 h-5 md:w-4 md:h-4" />
+          <div className="w-8 h-8 md:w-5 md:h-5 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
+            <Hash className="text-primary-foreground w-5 h-5 md:w-3.5 md:h-3.5" />
           </div>
-          <span className="font-headline font-bold text-xl md:text-base">Nexus</span>
+          <span className="font-headline font-bold text-xl md:text-sm">Nexus</span>
         </Link>
       </header>
 
