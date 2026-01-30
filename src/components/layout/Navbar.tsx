@@ -19,19 +19,21 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Header - Compact and responsive */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-10 flex items-center px-6 md:justify-center transition-all duration-300">
-        <Link 
-          href="/" 
-          id="nexus" 
-          className="flex items-center gap-2 group transition-all duration-300"
-          title="Nexus Home"
-        >
-          <div className="w-8 h-8 md:w-5 md:h-5 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
-            <Hash className="text-primary-foreground w-5 h-5 md:w-3.5 md:h-3.5" />
-          </div>
-          <span className="font-headline font-bold text-xl md:text-sm">Nexus</span>
-        </Link>
+      {/* Top Header - Ultra compact on desktop, normal on mobile */}
+      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 md:h-10 flex items-center px-6 transition-all duration-300">
+        <div className="w-full flex justify-start md:justify-center">
+          <Link 
+            href="/" 
+            id="nexus" 
+            className="flex items-center gap-2 group transition-all duration-300"
+            title="Mindes Home"
+          >
+            <div className="w-8 h-8 md:w-5 md:h-5 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
+              <Hash className="text-primary-foreground w-5 h-5 md:w-3.5 md:h-3.5" />
+            </div>
+            <span className="font-headline font-bold text-xl md:text-sm">Mindes</span>
+          </Link>
+        </div>
       </header>
 
       {/* Responsive Floating Navigation Container */}

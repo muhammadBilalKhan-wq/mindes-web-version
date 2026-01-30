@@ -3,8 +3,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Nexus Threads',
-  description: 'Connect, share, and discover on Nexus Threads.',
+  title: 'Mindes',
+  description: 'Connect, share, and discover on Mindes.',
 };
 
 export default function RootLayout({

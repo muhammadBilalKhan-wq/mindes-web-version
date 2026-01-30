@@ -51,7 +51,7 @@ export default function SearchPage() {
         <div className="space-y-4 pt-4">
           <h2 className="font-headline font-bold">Trending Topics</h2>
           <div className="flex flex-wrap gap-2">
-            {['#NexusThreads', '#NextJS', '#Web3', '#Photography', '#AI', '#TypeScript'].map(tag => (
+            {['#Mindes', '#NextJS', '#Web3', '#Photography', '#AI', '#TypeScript'].map(tag => (
               <div key={tag} className="px-4 py-2 rounded-full border bg-muted/20 text-sm font-medium hover:bg-muted cursor-pointer transition-colors">
                 {tag}
               </div>

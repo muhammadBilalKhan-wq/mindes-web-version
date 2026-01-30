@@ -35,7 +35,7 @@ export default function ProfilePage({ params }: { params: { username: string } }
               <span>{user.followersCount.toLocaleString()} followers</span>
               <a href="#" className="hover:underline flex items-center gap-1">
                 <LinkIcon className="w-3 h-3" />
-                nexus-threads.io/johndoe
+                mindes.io/johndoe
               </a>
             </div>
           </div>
