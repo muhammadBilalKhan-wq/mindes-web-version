@@ -20,36 +20,41 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Header - Kept for branding */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16">
-        <div className="mx-auto flex max-w-2xl items-center px-4 h-full">
-          <Link href="/" id="nexus" className="flex items-center gap-2 group">
+      {/* Top Header - Branding centered with responsive sizing */}
+      <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-md h-16 flex items-center justify-center">
+        <div className="mx-auto flex items-center px-4">
+          <Link 
+            href="/" 
+            id="nexus" 
+            className="flex items-center gap-2 group transition-all duration-300 transform md:scale-90 lg:scale-90"
+            title="Nexus Home"
+          >
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
               <Hash className="text-primary-foreground w-5 h-5" />
             </div>
-            <span className="font-headline font-bold text-lg">Nexus</span>
+            <span className="font-headline font-bold text-xl md:text-lg">Nexus</span>
           </Link>
         </div>
       </header>
 
-      {/* Floating Responsive Navigation Container */}
+      {/* Responsive Floating Navigation Container */}
       <nav className={cn(
         "fixed z-50 flex items-center bg-card/90 backdrop-blur-lg border shadow-2xl p-2 transition-all duration-300",
-        // Mobile: Bottom centered, horizontal
+        // Mobile (sm): Bottom-center horizontal bar
         "bottom-6 left-1/2 -translate-x-1/2 flex-row gap-4 rounded-full",
-        // Desktop/Tablet: Right centered, vertical
-        "sm:top-1/2 sm:right-6 sm:left-auto sm:bottom-auto sm:-translate-y-1/2 sm:translate-x-0 sm:flex-col sm:gap-3 sm:rounded-[2rem]"
+        // Desktop/Tablet (md and lg): Right-center vertical column
+        "md:top-1/2 md:right-6 md:left-auto md:bottom-auto md:-translate-y-1/2 md:translate-x-0 md:flex-col md:gap-3 md:rounded-[2rem]"
       )}>
-        <div className="flex flex-row sm:flex-col gap-2">
+        <div className="flex flex-row md:flex-col gap-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link 
                 key={item.href} 
                 href={item.href} 
-                title={item.label}
+                title={item.label} // Accessibility requirement
                 className={cn(
-                  "p-3 rounded-full sm:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
+                  "p-3 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
                   isActive 
                     ? "bg-primary text-primary-foreground shadow-lg scale-105" 
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -57,7 +62,7 @@ export function Navbar() {
               >
                 <item.icon className="w-6 h-6" />
                 {/* Tooltip for desktop only */}
-                <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden sm:block">
+                <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                   {item.label}
                 </span>
               </Link>
@@ -65,16 +70,17 @@ export function Navbar() {
           })}
         </div>
         
-        <div className="w-px h-8 bg-border mx-1 sm:w-10 sm:h-px sm:my-1" />
+        {/* Responsive Separator */}
+        <div className="w-px h-8 bg-border mx-1 md:w-10 md:h-px md:my-1" />
         
         <Button 
           variant="ghost" 
           size="icon" 
-          title="Log Out"
-          className="rounded-full sm:rounded-2xl h-12 w-12 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors relative group"
+          title="Log Out" // Accessibility requirement
+          className="rounded-full md:rounded-2xl h-12 w-12 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors relative group"
         >
           <LogOut className="w-6 h-6" />
-          <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden sm:block">
+          <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
             Log Out
           </span>
         </Button>
