@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "user1",
+      "description": "User profile avatar 1",
+      "imageUrl": "https://picsum.photos/seed/user1/150/150",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user2",
+      "description": "User profile avatar 2",
+      "imageUrl": "https://picsum.photos/seed/user2/150/150",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user3",
+      "description": "User profile avatar 3",
+      "imageUrl": "https://picsum.photos/seed/user3/150/150",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "post1",
+      "description": "Post image related to technology",
+      "imageUrl": "https://picsum.photos/seed/tech1/800/600",
+      "imageHint": "modern technology"
+    },
+    {
+      "id": "post2",
+      "description": "Post image related to nature",
+      "imageUrl": "https://picsum.photos/seed/nature1/800/600",
+      "imageHint": "mountain landscape"
+    }
+  ]
+}
