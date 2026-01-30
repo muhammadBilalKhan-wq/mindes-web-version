@@ -25,7 +25,7 @@ export function Navbar() {
         <Link 
           href="/" 
           id="nexus" 
-          className="flex items-center gap-2 group transition-all duration-300 transform md:scale-90 lg:scale-90"
+          className="flex items-center gap-2 group transition-all duration-300 transform md:scale-80 lg:scale-75"
           title="Nexus Home"
         >
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
