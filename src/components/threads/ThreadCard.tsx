@@ -19,7 +19,9 @@ export function ThreadCard({ thread }: ThreadCardProps) {
   const [isLiked, setIsLiked] = useState(thread.hasLiked);
   const [likesCount, setLikesCount] = useState(thread.likesCount);
 
-  const toggleLike = () => {
+  const toggleLike = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsLiked(!isLiked);
     setLikesCount(prev => isLiked ? prev - 1 : prev + 1);
   };
@@ -78,7 +80,7 @@ export function ThreadCard({ thread }: ThreadCardProps) {
             >
               <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
               {likesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none translate-y-[1px]">
+                <span className="tabular-nums font-medium leading-none">
                   {likesCount}
                 </span>
               )}
@@ -90,7 +92,7 @@ export function ThreadCard({ thread }: ThreadCardProps) {
             >
               <MessageCircle className="w-5 h-5" />
               {thread.repliesCount > 0 && (
-                <span className="tabular-nums font-medium leading-none translate-y-[1px]">
+                <span className="tabular-nums font-medium leading-none">
                   {thread.repliesCount}
                 </span>
               )}
