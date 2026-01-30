@@ -36,12 +36,12 @@ export function Navbar() {
             className="flex items-center gap-2 group transition-all duration-300"
             title="Mindes Home"
           >
-            {/* Full text on mobile: Aligned left via justify-start */}
+            {/* Mobile: Full text, left aligned via justify-start */}
             <span className="font-headline font-bold text-xl block md:hidden">
               Mindes
             </span>
-            {/* Just M on desktop: Centered via justify-center, scaled slightly smaller */}
-            <span className="font-headline font-bold text-lg md:text-xl hidden md:block leading-none">
+            {/* Desktop/Tablet: Just M, centered via justify-center, slightly smaller (text-lg) */}
+            <span className="font-headline font-bold text-lg hidden md:block leading-none">
               M
             </span>
           </Link>
@@ -72,7 +72,6 @@ export function Navbar() {
                 )}
               >
                 <item.icon className="w-6 h-6 md:w-5 md:h-5" />
-                {/* Tooltip for desktop only */}
                 <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                   {item.label}
                 </span>
@@ -81,7 +80,6 @@ export function Navbar() {
           })}
         </div>
         
-        {/* Responsive Separator */}
         <div className="w-px h-8 bg-border mx-1 md:w-10 md:h-px md:my-1" />
         
         <DropdownMenu>
@@ -93,6 +91,7 @@ export function Navbar() {
               className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
               aria-label="More options"
             >
+              {/* More icon - slightly larger as requested */}
               <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
               <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                 More
@@ -103,7 +102,7 @@ export function Navbar() {
             side={isMobile ? "top" : "left"} 
             align={isMobile ? "center" : "end"} 
             sideOffset={isMobile ? 20 : 16}
-            className="w-56 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
+            className="w-56 lg:w-64 p-2 rounded-2xl shadow-2xl border bg-card/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
             role="menu"
           >
             <DropdownMenuItem className="flex items-center gap-3 p-3 rounded-xl cursor-pointer focus:bg-primary focus:text-primary-foreground transition-colors group" title="Articles">
