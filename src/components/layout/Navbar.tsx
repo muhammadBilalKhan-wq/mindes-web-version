@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Bell, User, LogOut } from 'lucide-react';
+import { Home, Search, Bell, User, MoreHorizontal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -79,12 +79,12 @@ export function Navbar() {
         <Button 
           variant="ghost" 
           size="icon" 
-          title="Log Out"
-          className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors relative group"
+          title="More"
+          className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group"
         >
-          <LogOut className="w-6 h-6 md:w-5 md:h-5" />
+          <MoreHorizontal className="w-6 h-6 md:w-5 md:h-5" />
           <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
-            Log Out
+            More
           </span>
         </Button>
       </nav>
