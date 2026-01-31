@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -72,17 +71,17 @@ export function RightSidebar() {
           );
         })}
 
-        {/* Create Button with Popup */}
+        {/* Create Button with Popup - Increased Size */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
               title="Create"
-              className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
+              className="rounded-full md:rounded-2xl h-14 w-14 md:h-12 md:w-12 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
               aria-label="Create content"
             >
-              <Plus className="w-7 h-7 md:w-6 md:h-6" />
+              <Plus className="w-8 h-8 md:w-7 md:h-7" />
               <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                 Create
               </span>
