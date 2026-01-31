@@ -66,12 +66,12 @@ export function Post({ thread }: PostProps) {
         </div>
       )}
 
-      {/* Post Footer */}
-      <div className="flex items-center gap-6 pt-2 border-t border-border">
+      {/* Post Footer - Strictly Centered Alignment */}
+      <div className="flex items-center gap-6 pt-3 border-t border-border">
         <button 
           onClick={toggleLike}
           className={cn(
-            "flex items-center gap-x-1.5 text-sm font-medium transition-colors group px-1 py-1 rounded-md hover:bg-muted/50 focus:outline-none",
+            "flex items-center gap-x-1.5 text-sm font-medium transition-colors group py-1 rounded-md focus:outline-none",
             isLiked ? "text-primary" : "text-muted-foreground hover:text-primary"
           )}
         >
@@ -85,7 +85,7 @@ export function Post({ thread }: PostProps) {
 
         <Link 
           href={`/thread/${thread.id}`}
-          className="flex items-center gap-x-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-1 py-1 rounded-md hover:bg-muted/50"
+          className="flex items-center gap-x-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-1 rounded-md"
         >
           <MessageCircle className="w-5 h-5" />
           {thread.repliesCount > 0 && (
