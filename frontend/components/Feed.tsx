@@ -8,15 +8,11 @@ import { MOCK_THREADS } from '@/lib/mock-data';
 export default function Feed() {
   const scrollRef = React.useRef<HTMLDivElement>(null);
 
-  // This function is now attached directly to the scrollable div.
-  // It only triggers on keyboard events when the feed is focused.
   const handleKeyDown = React.useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
     const scrollEl = e.currentTarget;
     let scrollAmount = 0;
 
-    // Check for keys that should trigger a scroll
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) {
-      // Prevent the default "jump" scroll
       e.preventDefault();
 
       if (e.key === 'ArrowDown') {
@@ -29,14 +25,12 @@ export default function Feed() {
         scrollAmount = -scrollEl.clientHeight * 0.9;
       }
 
-      // Use scrollBy to trigger a scroll. The 'scroll-smooth' class will animate it.
       scrollEl.scrollBy({
         top: scrollAmount,
       });
     }
   }, []);
 
-  // On component mount, focus the scrollable div so it can receive keyboard events.
   React.useEffect(() => {
     scrollRef.current?.focus();
   }, []);
@@ -55,16 +49,14 @@ export default function Feed() {
       <Shell>
         <div 
             ref={scrollRef}
-            tabIndex={-1} // Makes the div focusable programmatically
-            onKeyDown={handleKeyDown} // Attach the keyboard handler
+            tabIndex={-1}
+            onKeyDown={handleKeyDown}
             className="h-screen w-full overflow-y-auto no-scrollbar scroll-smooth focus:outline-none"
         >
-            <div className="flex flex-col items-center py-24">
-            {MOCK_THREADS.map((thread) => (
-                <div key={thread.id} className="my-8">
-                  <ThreadCard thread={thread} />
-                </div>
-            ))}
+            <div className="flex flex-col py-24 px-4 sm:px-6 gap-6 max-w-2xl mx-auto">
+              {MOCK_THREADS.map((thread) => (
+                  <ThreadCard key={thread.id} thread={thread} />
+              ))}
             </div>
         </div>
       </Shell>

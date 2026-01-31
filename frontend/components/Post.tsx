@@ -26,7 +26,7 @@ export function Post({ thread }: PostProps) {
   };
 
   return (
-    <div className="bg-card border rounded-xl p-4 sm:p-5 text-card-foreground shadow-sm mb-4 last:mb-0 transition-shadow hover:shadow-md">
+    <div className="bg-card border rounded-xl p-4 sm:p-5 text-card-foreground shadow-sm w-full transition-shadow hover:shadow-md">
       {/* Header: Avatar, Username, and Timestamp */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
@@ -78,24 +78,20 @@ export function Post({ thread }: PostProps) {
             isLiked ? "text-primary" : "text-muted-foreground hover:text-primary"
           )}
         >
-          <ThumbsUp className={cn("w-5 h-5 group-active:scale-125 transition-transform", isLiked && "fill-current")} />
-          {likesCount > 0 && (
-            <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
-              {likesCount}
-            </span>
-          )}
+          <ThumbsUp className={cn("w-[18px] h-[18px] group-active:scale-125 transition-transform", isLiked && "fill-current")} />
+          <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
+            {likesCount}
+          </span>
         </button>
 
         <Link 
           href={`/thread/${thread.id}`}
           className="flex items-center gap-x-1.5 transition-colors group py-1 rounded-md text-muted-foreground hover:text-primary"
         >
-          <MessageCircle className="w-5 h-5" />
-          {thread.repliesCount > 0 && (
-            <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
-              {thread.repliesCount}
-            </span>
-          )}
+          <MessageCircle className="w-[18px] h-[18px]" />
+          <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
+            {thread.repliesCount}
+          </span>
         </Link>
       </div>
     </div>
