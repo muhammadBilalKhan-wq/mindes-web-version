@@ -79,7 +79,7 @@ export function Post({ thread }: PostProps) {
           )}
         >
           <ThumbsUp className={cn("w-[18px] h-[18px] group-active:scale-125 transition-transform", isLiked && "fill-current")} />
-          <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
+          <span className="text-[13px] font-medium tabular-nums leading-none">
             {likesCount}
           </span>
         </button>
@@ -89,7 +89,7 @@ export function Post({ thread }: PostProps) {
           className="flex items-center gap-x-1.5 transition-colors group py-1 rounded-md text-muted-foreground hover:text-primary"
         >
           <MessageCircle className="w-[18px] h-[18px]" />
-          <span className="text-[13px] font-medium tabular-nums leading-none flex items-center h-5">
+          <span className="text-[13px] font-medium tabular-nums leading-none">
             {thread.repliesCount}
           </span>
         </Link>
