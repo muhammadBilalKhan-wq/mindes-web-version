@@ -42,13 +42,13 @@ export function RightSidebar() {
 
   return (
     <nav className={cn(
-      "fixed z-50 flex items-center bg-card/90 backdrop-blur-lg border shadow-2xl p-2 transition-all duration-300",
+      "fixed z-50 flex items-center bg-card/90 backdrop-blur-lg border shadow-2xl p-3 transition-all duration-300",
       // Mobile (sm): Bottom-center horizontal bar
-      "bottom-6 left-1/2 -translate-x-1/2 flex-row gap-4 rounded-full",
+      "bottom-6 left-1/2 -translate-x-1/2 flex-row gap-8 rounded-full",
       // Desktop/Tablet (md and lg): Right-center vertical column
-      "md:top-1/2 md:right-6 md:left-auto md:bottom-auto md:-translate-y-1/2 md:translate-x-0 md:flex-col md:gap-3 md:rounded-[2rem]"
+      "md:top-1/2 md:right-6 md:left-auto md:bottom-auto md:-translate-y-1/2 md:translate-x-0 md:flex-col md:gap-6 md:rounded-[2.5rem]"
     )}>
-      <div className="flex flex-row md:flex-col gap-2">
+      <div className="flex flex-row md:flex-col gap-6 md:gap-5">
         {topNavItems.map((item) => {
           if (isMobile && item.hideOnMobile) return null;
           const isActive = pathname === item.href;
@@ -58,7 +58,7 @@ export function RightSidebar() {
               href={item.href}
               title={item.label}
               className={cn(
-                "p-3 md:p-2.5 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
+                "p-3 md:p-3 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
                 isActive
                   ? "bg-primary text-primary-foreground shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -79,10 +79,10 @@ export function RightSidebar() {
               variant="ghost"
               size="icon"
               title="Create"
-              className="rounded-full md:rounded-2xl h-14 w-14 md:h-12 md:w-12 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
+              className="rounded-full md:rounded-2xl h-14 w-14 md:h-14 md:w-14 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
               aria-label="Create content"
             >
-              <Plus className="w-8 h-8 md:w-7 md:h-7" />
+              <Plus className="w-8 h-8 md:w-8 md:h-8" />
               <span className="absolute right-full mr-4 px-2 py-1 rounded-md bg-foreground text-background text-xs font-medium opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap hidden md:block">
                 Create
               </span>
@@ -118,7 +118,7 @@ export function RightSidebar() {
               href={item.href}
               title={item.label}
               className={cn(
-                "p-3 md:p-2.5 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
+                "p-3 md:p-3 rounded-full md:rounded-2xl transition-all duration-200 group relative flex items-center justify-center",
                 isActive
                   ? "bg-primary text-primary-foreground shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -133,7 +133,7 @@ export function RightSidebar() {
         })}
       </div>
 
-      <div className="w-px h-8 bg-border mx-1 md:w-10 md:h-px md:my-1" />
+      <div className="w-px h-8 bg-border mx-2 md:w-10 md:h-px md:my-2" />
 
       {/* More Options */}
       <DropdownMenu>
@@ -142,7 +142,7 @@ export function RightSidebar() {
             variant="ghost"
             size="icon"
             title="More"
-            className="rounded-full md:rounded-2xl h-12 w-12 md:h-10 md:w-10 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
+            className="rounded-full md:rounded-2xl h-12 w-12 md:h-12 md:w-12 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative group outline-none focus-visible:ring-0"
             aria-label="More options"
           >
             <MoreHorizontal className="w-7 h-7 md:w-6 md:h-6" />
