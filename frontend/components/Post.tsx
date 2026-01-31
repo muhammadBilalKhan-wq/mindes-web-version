@@ -36,13 +36,12 @@ export function Post({ thread }: PostProps) {
               <AvatarFallback>{thread.author.displayName[0]}</AvatarFallback>
             </Avatar>
           </Link>
-          {/* Below avatar: Clean space */}
         </div>
 
         {/* Right: Content Column */}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 pt-0.5">
           {/* Header */}
-          <div className="flex items-start justify-between mb-1">
+          <div className="flex items-start justify-between mb-0">
             <div className="flex items-center gap-2">
               <Link href={`/profile/${thread.author.username}`} className="font-semibold text-[15px] hover:underline leading-tight">
                 {thread.author.username}
