@@ -36,7 +36,7 @@ export function ThreadCard({ thread }: ThreadCardProps) {
               <AvatarFallback>{thread.author.displayName[0]}</AvatarFallback>
             </Avatar>
           </Link>
-          <div className="w-[2px] grow bg-border my-2 rounded-full" />
+          {/* Vertical line removed to clean up the feed layout */}
         </div>
 
         <div className="flex-1 space-y-2">
