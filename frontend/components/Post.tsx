@@ -39,7 +39,7 @@ export function Post({ thread }: PostProps) {
         </div>
 
         {/* Right: Content Column */}
-        <div className="flex-1 min-w-0 pt-0.5">
+        <div className="flex-1 min-w-0 pt-1.5">
           {/* Header */}
           <div className="flex items-start justify-between mb-0">
             <div className="flex items-center gap-2">
@@ -57,7 +57,7 @@ export function Post({ thread }: PostProps) {
 
           {/* Body */}
           <div className="space-y-3">
-            <p className="text-[15px] leading-relaxed whitespace-pre-wrap text-foreground/90">
+            <p className="text-[15px] leading-relaxed whitespace-pre-wrap text-foreground/90 mt-0">
               {thread.content}
             </p>
 
@@ -79,7 +79,7 @@ export function Post({ thread }: PostProps) {
             <button 
               onClick={toggleLike}
               className={cn(
-                "flex items-center gap-x-1.5 transition-colors group focus:outline-none",
+                "flex items-center gap-x-1.5 transition-colors group focus:outline-none h-5",
                 isLiked ? "text-primary" : "text-muted-foreground hover:text-primary"
               )}
             >
@@ -91,7 +91,7 @@ export function Post({ thread }: PostProps) {
 
             <Link 
               href={`/thread/${thread.id}`}
-              className="flex items-center gap-x-1.5 transition-colors group text-muted-foreground hover:text-primary"
+              className="flex items-center gap-x-1.5 transition-colors group text-muted-foreground hover:text-primary h-5"
             >
               <MessageCircle className="w-[18px] h-[18px]" />
               <span className="text-[13px] font-medium tabular-nums leading-none">
