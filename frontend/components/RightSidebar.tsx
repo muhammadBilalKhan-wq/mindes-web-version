@@ -32,12 +32,12 @@ export function RightSidebar() {
 
   const topNavItems = [
     { href: '/', icon: Home, label: 'Feed' },
-    { href: '/search', icon: Search, label: 'Search' },
+    { href: '/search', icon: Search, label: 'Search', hideOnMobile: true },
   ];
 
   const bottomNavItems = [
     { href: '/notifications', icon: Bell, label: 'Activity' },
-    { href: '/profile/me', icon: User, label: 'Profile' },
+    { href: '/profile/me', icon: User, label: 'Profile', hideOnMobile: true },
   ];
 
   return (
@@ -50,6 +50,7 @@ export function RightSidebar() {
     )}>
       <div className="flex flex-row md:flex-col gap-2">
         {topNavItems.map((item) => {
+          if (isMobile && item.hideOnMobile) return null;
           const isActive = pathname === item.href;
           return (
             <Link
@@ -71,7 +72,7 @@ export function RightSidebar() {
           );
         })}
 
-        {/* Create Button with Popup - Increased Size */}
+        {/* Create Button with Popup */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -109,6 +110,7 @@ export function RightSidebar() {
         </DropdownMenu>
 
         {bottomNavItems.map((item) => {
+          if (isMobile && item.hideOnMobile) return null;
           const isActive = pathname === item.href;
           return (
             <Link
